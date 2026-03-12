@@ -59,7 +59,7 @@ Analyze the following stock and provide a trading recommendation.
 {{
   "action": "BUY" or "SELL" or "HOLD",
   "shares": <integer, 0 if HOLD>,
-  "reasoning": "<1-2 sentence explanation>"
+  "reasoning": "<1-2文の日本語による説明>"
 }}
 
 Respond with ONLY the JSON object."""
@@ -102,7 +102,7 @@ Respond with ONLY the JSON object."""
         try:
             rec = json.loads(re.sub(r"\n", " ", json_str))
         except json.JSONDecodeError:
-            rec = {"action": "HOLD", "shares": 0, "reasoning": f"Parse error: {raw[:200]}"}
+            rec = {"action": "HOLD", "shares": 0, "reasoning": f"Parse error: {raw}"}
 
     # Validate and sanitize
     rec["action"] = rec.get("action", "HOLD").upper()
