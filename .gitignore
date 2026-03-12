@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+
+# Environment variables (secrets)
+.env
+
+# Runtime-generated files
+portfolio.json
+pnl_chart.png
+positions_chart.png
+
+# OS
+.DS_Store
+Thumbs.db
