@@ -1,7 +1,11 @@
 import json
 import re
 import anthropic
+from rich.console import Console
+from rich.panel import Panel
 import config
+
+console = Console()
 
 
 def get_recommendation(
@@ -63,6 +67,8 @@ Analyze the following stock and provide a trading recommendation.
 }}
 
 Respond with ONLY the JSON object."""
+
+    console.print(Panel(prompt, title=f"[bold blue]Prompt — {symbol}[/bold blue]", border_style="dim"))
 
     if config.LLM_PROVIDER == "azure":
         from openai import AzureOpenAI
