@@ -1,4 +1,5 @@
 import json
+import re
 import anthropic
 import config
 
@@ -90,11 +91,18 @@ Respond with ONLY the JSON object."""
         lines = raw.splitlines()
         raw = "\n".join(lines[1:-1] if lines[-1].strip() == "```" else lines[1:])
 
+    # Extract JSON object (handles preamble text from LLM)
+    m = re.search(r"\{.*\}", raw, re.DOTALL)
+    json_str = m.group() if m else raw
+
     try:
-        rec = json.loads(raw)
+        rec = json.loads(json_str)
     except json.JSONDecodeError:
-        # Fallback: safe HOLD
-        rec = {"action": "HOLD", "shares": 0, "reasoning": f"Parse error: {raw[:100]}"}
+        # Retry after collapsing literal newlines inside string values
+        try:
+            rec = json.loads(re.sub(r"\n", " ", json_str))
+        except json.JSONDecodeError:
+            rec = {"action": "HOLD", "shares": 0, "reasoning": f"Parse error: {raw[:200]}"}
 
     # Validate and sanitize
     rec["action"] = rec.get("action", "HOLD").upper()
